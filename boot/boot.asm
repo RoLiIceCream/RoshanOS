@@ -29,7 +29,7 @@ halt:
     jmp halt
 
 message:
-    db "MyOS Bootloader v0.0.1", 13, 10
+    db "RoshanOS Bootloader v0.0.1", 13, 10
     db "Boot successful!", 13, 10, 0
 
 times 510-($-$$) db 0
