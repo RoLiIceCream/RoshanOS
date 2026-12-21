@@ -25,7 +25,7 @@ __attribute__((section(".text.entry"), noreturn))
 void kernel_main(void) {
     print("\r\n");
     print("============================\r\n");
-    print("       RoshanOS v0.0.4      \r\n");
+    print("       RoshanOS v0.0.5      \r\n");
     print("============================\r\n");
     print("[OK] Native C kernel running\r\n");
     print("[OK] Serial output working\r\n");

@@ -1,3 +1,4 @@
+#include "../include/cpu.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 
@@ -42,6 +43,57 @@ static int starts_with(const char *s, const char *p) {
     return 1;
 }
 
+
+static void print_uint(u32 value) {
+    char digits[11];
+    unsigned int i = 0;
+
+    do {
+        digits[i++] = '0' + value % 10;
+        value /= 10;
+    } while (value);
+
+    while (i)
+        putchar(digits[--i]);
+}
+
+static void print_feature(const char *name, int supported) {
+    print(name);
+    print(supported ? "Supported\r\n" : "Not supported\r\n");
+}
+
+static void show_cpu(void) {
+    cpu_info_t cpu;
+    cpu_detect(&cpu);
+
+    print("\r\n=== CPU INFORMATION ===\r\n");
+    print("Vendor:    ");
+    print(cpu.vendor);
+    print("\r\nBrand:     ");
+    print(cpu.brand[0] ? cpu.brand : "Unavailable");
+
+    print("\r\nFamily:    ");
+    print_uint(cpu.family);
+    print("\r\nModel:     ");
+    print_uint(cpu.model);
+    print("\r\nStepping:  ");
+    print_uint(cpu.stepping);
+    print("\r\n\r\n");
+
+    print_feature("Long mode: ", cpu.long_mode);
+    print_feature("SSE:       ", cpu.sse);
+    print_feature("SSE2:      ", cpu.sse2);
+    print_feature("SSE3:      ", cpu.sse3);
+    print_feature("AVX:       ", cpu.avx);
+    print_feature("AVX2:      ", cpu.avx2);
+    print_feature("AES:       ", cpu.aes);
+
+    print("Hypervisor: ");
+    print(cpu.hypervisor ? "Detected\r\n" : "Not reported\r\n");
+
+    print("=======================\r\n\r\n");
+}
+
 static void execute(char *cmd) {
     if (equals(cmd, "help")) {
         print("Available commands:\r\n");
@@ -50,19 +102,23 @@ static void execute(char *cmd) {
         print("  clear    Clear terminal\r\n");
         print("  echo     Print text\r\n");
         print("  sysinfo  System information\r\n");
+        print("  cpuinfo  Processor information\r\n");
         print("  about    About RoshanOS\r\n");
     } else if (equals(cmd, "version")) {
-        print("RoshanOS v0.0.4\r\n");
+        print("RoshanOS v0.0.5\r\n");
     } else if (equals(cmd, "clear")) {
         print("\033[2J\033[H");
     } else if (starts_with(cmd, "echo ")) {
         print(cmd + 5);
         print("\r\n");
+    } else if (equals(cmd, "cpuinfo")) {
+        show_cpu();
     } else if (equals(cmd, "sysinfo")) {
         print("OS: RoshanOS\r\n");
         print("Architecture: x86_64\r\n");
         print("Kernel: Roshan Kernel\r\n");
         print("Shell: Roshan Shell\r\n");
+        show_cpu();
     } else if (equals(cmd, "about")) {
         print("RoshanOS - Built from scratch\r\n");
         print("Developer: RoLiIceCream\r\n");

@@ -236,7 +236,7 @@ halt:
 
 message:
     db 13, 10
-    db "RoshanOS v0.0.4", 13, 10
+    db "RoshanOS v0.0.5", 13, 10
     db "[OK] 1 MiB kernel region loaded", 13, 10
     db "[OK] 64-bit long mode active", 13, 10
     db "[OK] Paging enabled", 13, 10
