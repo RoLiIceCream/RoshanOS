@@ -25,8 +25,8 @@ objcopy -O binary build/kernel.elf build/kernel.bin
 
 SIZE=$(stat -c%s build/kernel.bin)
 
-if [ "$SIZE" -gt 4096 ]; then
-    echo "[ERROR] Kernel exceeds current 4 KB limit"
+if [ "$SIZE" -gt 1048576 ]; then
+    echo "[ERROR] Kernel exceeds 1 MiB limit"
     exit 1
 fi
 
@@ -38,7 +38,7 @@ echo "[5/5] Creating disk image"
 cat build/boot.bin build/stage2.bin \
     build/kernel.bin > build/roshanos.img
 
-truncate -s 1474560 build/roshanos.img
+truncate -s 16777216 build/roshanos.img
 
 echo "[OK] Build successful"
-echo "Kernel size: $SIZE / 4096 bytes"
+echo "Kernel size: $SIZE / 1048576 bytes"

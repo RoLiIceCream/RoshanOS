@@ -52,7 +52,7 @@ static void execute(char *cmd) {
         print("  sysinfo  System information\r\n");
         print("  about    About RoshanOS\r\n");
     } else if (equals(cmd, "version")) {
-        print("RoshanOS v0.0.3\r\n");
+        print("RoshanOS v0.0.4\r\n");
     } else if (equals(cmd, "clear")) {
         print("\033[2J\033[H");
     } else if (starts_with(cmd, "echo ")) {

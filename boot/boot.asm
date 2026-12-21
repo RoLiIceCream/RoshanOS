@@ -16,19 +16,27 @@ start:
     mov si, loading
     call print
 
-    ; Load 16 sectors into memory
-    xor ax, ax
-    mov es, ax
-    mov bx, 0x8000
-    mov ah, 0x02
-    mov al, 16
-    mov ch, 0
-    mov cl, 2
-    mov dh, 0
+    ; Check extended disk support
+    mov ah, 0x41
+    mov bx, 0x55AA
     mov dl, [boot_drive]
     int 0x13
     jc disk_error
 
+    cmp bx, 0xAA55
+    jne disk_error
+
+    test cx, 1
+    jz disk_error
+
+    ; Load stage 2 using LBA
+    mov si, disk_packet
+    mov ah, 0x42
+    mov dl, [boot_drive]
+    int 0x13
+    jc disk_error
+
+    mov dl, [boot_drive]
     jmp 0x0000:0x8000
 
 disk_error:
@@ -52,9 +60,22 @@ print:
 done:
     ret
 
+align 4
+disk_packet:
+    db 0x10
+    db 0
+    dw 8
+    dw 0x8000
+    dw 0x0000
+    dq 1
+
 boot_drive: db 0
-loading: db "RoshanOS: Loading stage 2...", 13, 10, 0
-error: db "RoshanOS: Disk read failed!", 13, 10, 0
+
+loading:
+    db "RoshanOS: LBA bootloader", 13, 10, 0
+
+error:
+    db "RoshanOS: Disk error!", 13, 10, 0
 
 times 510-($-$$) db 0
 dw 0xAA55
